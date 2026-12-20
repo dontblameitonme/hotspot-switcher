@@ -1,12 +1,12 @@
 # 热点切换
 
-ColorOS 15 用 Shizuku 切热点的三个按钮：关、2.4G 非 Wi-Fi 6、5G Wi-Fi 6。不动系统里配好的 SSID 和密码。
+通过 Shizuku 在 ColorOS 15 上切换个人热点模式：关闭热点、2.4G 非 Wi-Fi 6、5G Wi-Fi 6，保留系统原有的 SSID、密码与加密配置。
 
-在 OnePlus PLC110 (ColorOS 15.0.2) 上测过，Android 12+，需要开着 Shizuku（ColorOS 开发者选项得开「禁止权限监控」）。
+适用于 Android 12+（已在 OnePlus PLC110 / ColorOS 15.0.2 测试）。运行前需启动 Shizuku 并授权，ColorOS 需开启开发者选项中的「禁止权限监控」。
 
-除了改 `SoftApConfiguration`，还会顺手改 `Settings.Global` 里的 `soft_ap_wifi6_state`，不然 ColorOS 会把 Wi-Fi 6 压掉。
+切换时会同步更新 `SoftApConfiguration` 与 `Settings.Global["soft_ap_wifi6_state"]`，以兼容 ColorOS 对 Wi-Fi 6 热点的状态控制。
 
-APK 在 [Releases](https://github.com/dontblameitonme/hotspot-switcher/releases)。自己编译用：
+安装包见 [Releases](https://github.com/dontblameitonme/hotspot-switcher/releases)，本地构建执行：
 
 ```sh
 gradle assembleRelease
