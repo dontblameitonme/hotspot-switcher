@@ -1,12 +1,12 @@
-# 热点切换
+# Hotspot Switcher
 
-通过 Shizuku 在 ColorOS 15 上切换个人热点模式：关闭热点、2.4G 非 Wi-Fi 6、5G Wi-Fi 6，保留系统原有的 SSID、密码与加密配置。
+Switches Android mobile hotspot modes via Shizuku on ColorOS 15: off, 2.4 GHz without Wi-Fi 6, and 5 GHz with Wi-Fi 6. Existing system SSID, passphrase, and security settings are preserved.
 
-适用于 Android 12+（已在 OnePlus PLC110 / ColorOS 15.0.2 测试）。运行前需启动 Shizuku 并授权，ColorOS 需开启开发者选项中的「禁止权限监控」。
+Targets Android 12+ (tested on OnePlus PLC110 / ColorOS 15.0.2). Requires Shizuku running and authorized, with **Disable permission monitoring** enabled in ColorOS Developer Options.
 
-切换时会同步更新 `SoftApConfiguration` 与 `Settings.Global["soft_ap_wifi6_state"]`，以兼容 ColorOS 对 Wi-Fi 6 热点的状态控制。
+Updates both `SoftApConfiguration` and `Settings.Global["soft_ap_wifi6_state"]` to keep Wi-Fi 6 hotspot state in sync with ColorOS.
 
-安装包见 [Releases](https://github.com/dontblameitonme/hotspot-switcher/releases)，本地构建执行：
+Prebuilt APKs are available on [Releases](https://github.com/dontblameitonme/hotspot-switcher/releases). Build locally with:
 
 ```sh
 gradle assembleRelease
